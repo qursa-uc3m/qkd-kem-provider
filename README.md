@@ -71,6 +71,7 @@ See [the protocol](docs/protocol.md) and [the v1 migration note](docs/migration.
 | --- | --- | --- |
 | 0.1.0 | 0.1.0 | bundled oqsprovider fork |
 | 0.1.1 | 0.1.1 | bundled oqsprovider fork |
+| 0.1.2 | `666ecd4` | bundled oqsprovider fork |
 | 0.2.0 | 0.1.1 | provider-to-provider EVP delegation |
 | 0.3.0 | `666ecd4` | provider-to-provider EVP delegation |
 
@@ -82,8 +83,11 @@ support both profiles with strongSwan 6.2.0 and wrapper revision `666ecd4`.
 
 | Profile | Plugins | Provider | ML-KEM implementation |
 | --- | --- | --- | --- |
-| Legacy | 1.1.0 | 0.1.1 | liboqs 0.12.0 with OpenSSL 3.0 |
+| Legacy | 1.1.0 | 0.1.2 | liboqs 0.12.0 with OpenSSL 3.0 |
 | Modern | 1.1.0 | 0.3.0 | OpenSSL 3.5 default provider |
+
+Use 0.1.2 on the legacy profile. It fixes a crash during KME outages and
+keeps the 0.1.1 wire format.
 
 [Upgrade both peers together](docs/protocol.md#strongswan). The raw key
 format changed in 0.2.0.
