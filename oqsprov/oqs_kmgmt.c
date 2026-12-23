@@ -721,6 +721,7 @@ static void *oqsx_genkey(struct oqsx_gen_ctx *gctx) {
     }
 
     if (oqsx_key_gen(key)) {
+        oqsx_key_free(key);
         ERR_raise(ERR_LIB_USER, OQSPROV_UNEXPECTED_NULL);
         return NULL;
     }

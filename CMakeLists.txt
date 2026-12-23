@@ -5,7 +5,7 @@ else()
 endif()
 
 project(qkd-kem-provider LANGUAGES C)
-set(OQSPROVIDER_VERSION_TEXT "0.1.0-dev")
+set(OQSPROVIDER_VERSION_TEXT "0.1.2")
 set(CMAKE_C_STANDARD 11)
 set_property(GLOBAL PROPERTY FIND_LIBRARY_USE_LIB64_PATHS ON)
 

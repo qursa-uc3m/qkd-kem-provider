@@ -1417,18 +1417,8 @@ static int oqsx_key_gen_qkd(OQSX_KEY *key) {
         goto err;
     }
 
-    // Validate allocation sizes
-    size_t total_pub_size = QKD_KSID_SIZE;
-    size_t total_priv_size = QKD_KEY_SIZE;
-    ON_ERR_SET_GOTO(total_pub_size > SIZE_MAX || total_priv_size > SIZE_MAX,
-                    ret, QKD_ERR_MEMORY, err);
-
-    QKD_DEBUG("Allocating QKD components");
-    // Allocate memory for QKD components
-    // TODO_QKD: this is the source of the QKD part of the public key not being
-    // set key->comp_pubkey[idx_qkd] = OPENSSL_malloc(total_pub_size);
-    // key->comp_privkey[idx_qkd] = OPENSSL_secure_malloc(total_priv_size);
-
+    /* The components point into key-owned buffers. oqsx_key_free releases
+     * those buffers if generation fails. */
     if (!key->comp_pubkey[idx_qkd] || !key->comp_privkey[idx_qkd]) {
         QKD_DEBUG("Failed to allocate memory for QKD components");
         ret = QKD_ERR_MEMORY;
@@ -1506,7 +1496,7 @@ static int oqsx_key_gen_qkd(OQSX_KEY *key) {
                 qkd_ctx->key, key->comp_privkey[idx_qkd], &raw_key_len) ||
             raw_key_len != QKD_KEY_SIZE) {
             QKD_DEBUG("Failed to extract raw key material from EVP_PKEY");
-            return false;
+            return QKD_ERR_PROTOCOL;
         }
     } else {
         // Server path - key retrieval and validation
@@ -1538,14 +1528,6 @@ static int oqsx_key_gen_qkd(OQSX_KEY *key) {
     return OQS_SUCCESS;
 
 err:
-    if (key->comp_privkey[idx_qkd]) {
-        OPENSSL_secure_clear_free(key->comp_privkey[idx_qkd], QKD_KEY_SIZE);
-        key->comp_privkey[idx_qkd] = NULL;
-    }
-    if (key->comp_pubkey[idx_qkd]) {
-        OPENSSL_free(key->comp_pubkey[idx_qkd]);
-        key->comp_pubkey[idx_qkd] = NULL;
-    }
     return ret;
 }
 #endif // QKD_KEY_ID_CH
