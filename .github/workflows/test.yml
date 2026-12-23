@@ -1,5 +1,9 @@
 name: Provider tests
-on: [push, pull_request, workflow_dispatch]
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
 permissions:
   contents: read
 
@@ -16,9 +20,9 @@ jobs:
     steps:
       - run: |
           apt-get update
-          apt-get install -y --no-install-recommends git ca-certificates build-essential cmake libssl-dev
-      - uses: actions/checkout@v4
-      - uses: actions/checkout@v4
+          apt-get install -y --no-install-recommends git ca-certificates build-essential cmake libssl-dev uuid-dev
+      - uses: actions/checkout@v6
+      - uses: actions/checkout@v6
         with:
           repository: qursa-uc3m/qkd-etsi-api-c-wrapper
           ref: 666ecd471284e5e18bf906afbf3e9f67c6aef929
