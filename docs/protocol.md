@@ -54,6 +54,20 @@ suffix for 0.1.x wire-length compatibility and fills it with the key-share
 identifier. ETSI 004 requires this mode because both peers must join the stream
 before `GET_KEY` can succeed.
 
+## strongSwan
+
+Since 0.2.0, `EVP_PKEY_get_raw_public_key()` and the encoded TLS share
+return identical bytes. Import that share as `OSSL_PKEY_PARAM_PUB_KEY`.
+For `qkd_mlkem768` the share is 1200 bytes, the ciphertext 1104 bytes and
+the shared secret 64 bytes.
+
+The 0.1.1 raw export includes a four-byte length header that its TLS export
+omits. Its raw ML-KEM-768 share is 1204 bytes. In ID-in-share mode, 0.1.1
+also does not guarantee the ID echo checked by 0.2.0 and later. The IKE proposal
+name and method number do not distinguish these formats. Mixed versions
+cannot establish a hybrid SA. Upgrade or roll back both peers together,
+then initiate a fresh exchange and verify rekeying.
+
 ## Operation sequence
 
 1. The key-share peer fetches the inner KEM and generates an `EVP_PKEY`.

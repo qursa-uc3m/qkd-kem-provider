@@ -89,6 +89,8 @@ int main(void)
     unsigned char *encapsulated = NULL;
     unsigned char *decapsulated = NULL;
     size_t encoded_len;
+    unsigned char raw[1184 + 16]; /* ML-KEM-768 public key and QKD ID */
+    size_t raw_len = sizeof(raw);
     size_t ciphertext_len = 0;
     size_t encapsulated_len = 0;
     size_t decapsulated_len = 0;
@@ -149,8 +151,10 @@ int main(void)
 #endif
 
     encoded_len = EVP_PKEY_get1_encoded_public_key(private_key, &encoded);
-    if (!encoded_len) {
-        fail("public key export");
+    if (encoded_len != sizeof(raw)
+        || EVP_PKEY_get_raw_public_key(private_key, raw, &raw_len) <= 0
+        || raw_len != encoded_len || memcmp(raw, encoded, raw_len) != 0) {
+        fail("raw and encoded ML-KEM-768 shares must match");
         goto done;
     }
     ctx = EVP_PKEY_CTX_new_from_name(libctx, "qkd_mlkem768", NULL);
@@ -175,8 +179,9 @@ int main(void)
                                 &encapsulated_len)
                <= 0)
         goto done;
-    if (EVP_PKEY_get_size(public_key) != (int)ciphertext_len) {
-        fprintf(stderr, "reported maximum size does not match ciphertext\n");
+    if (ciphertext_len != 1088 + 16 || encapsulated_len != 32 + 32
+        || EVP_PKEY_get_size(public_key) != (int)ciphertext_len) {
+        fprintf(stderr, "unexpected ML-KEM-768 output sizes\n");
         goto done;
     }
     ciphertext = OPENSSL_malloc(ciphertext_len);

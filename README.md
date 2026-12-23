@@ -72,6 +72,21 @@ See [the protocol](docs/protocol.md) and [the v1 migration note](docs/migration.
 | 0.1.0 | 0.1.0 | bundled oqsprovider fork |
 | 0.1.1 | 0.1.1 | bundled oqsprovider fork |
 | 0.2.0 | 0.1.1 | provider-to-provider EVP delegation |
+| 0.3.0 | `666ecd4` | provider-to-provider EVP delegation |
+
+## strongSwan
+
+Use the same provider release, ETSI API and `QKD_KEY_ID_CH` setting on both
+peers. The [strongSwan plugins](https://github.com/qursa-uc3m/qkd-plugins-strongswan)
+support both profiles with strongSwan 6.2.0 and wrapper revision `666ecd4`.
+
+| Profile | Plugins | Provider | ML-KEM implementation |
+| --- | --- | --- | --- |
+| Legacy | 1.1.0 | 0.1.1 | liboqs 0.12.0 with OpenSSL 3.0 |
+| Modern | 1.1.0 | 0.3.0 | OpenSSL 3.5 default provider |
+
+[Upgrade both peers together](docs/protocol.md#strongswan). The raw key
+format changed in 0.2.0.
 
 ## Scope
 

@@ -23,3 +23,10 @@ EVP, retaining the QKD protocol and the 0.1.x TLS wire layout.**
 The provider no longer serializes ephemeral KEM keys. Applications that used
 the removed PEM/DER surface must keep those keys in the peer PQ provider or use
 a separate persistence format.
+
+## 0.2.0 to 0.3.0
+
+The eFrodoKEM TLS groups moved from 0xfe00–0xfe05 to 0x3006–0x300b to
+avoid collisions with oqsprovider. Coordinate both TLS peers or configure
+matching overrides. The ML-KEM key format and strongSwan method IDs are
+unchanged.
